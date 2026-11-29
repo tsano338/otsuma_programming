@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/addons/p5.sound.min.js"></script>
+    <title>Balls00</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <script>
+      "use strict";
+      let x = 0; // 初期x座標
+      let r = 30; // 球体の半径
+
+      function setup() {
+        createCanvas(500, 500, WEBGL); // 3D空間を設定
+        noStroke(); // 線を描かない
+      }
+
+      function draw() {
+        ambientLight(125, 125, 125); // 環境光を設定
+        directionalLight(80, 60, 60, -1, -1, -1); // 指向性ライトを設定
+        pointLight(255, 10, 10, 0, 0, 100); // 点光源を設定
+        background(0); // 背景を黒に設定
+        orbitControl(); // マウスで3Dオブジェクトを回転させる
+
+        push(); // 座標変換を保存
+        translate(0, 0, -50); // 座標を移動
+        box(500, 500, 30); // 3D空間に箱を描画
+        pop(); // 座標変換を元に戻す
+
+        push();
+        specularMaterial(200, 200, 200); // 材質の反射特性を設定
+        translate(x, 0, 0); // x軸に沿って移動
+        sphere(r); // 球体を描画
+        x += 2; // x座標を毎フレーム2ずつ移動
+        if (x > width / 2 + r) x = -width / 2 - r; // 画面外に出たら元に戻す
+        pop();
+      }
+    </script>
+  </body>
+</html>

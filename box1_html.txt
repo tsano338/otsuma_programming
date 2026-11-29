@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Recursive draw</title>
+
+    <!-- 1. ここにP5.jsを読み込む -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/addons/p5.sound.min.js"></script>
+
+    <!-- 2.以下にsetup関数とdraw関数を定義 -->
+    <script>
+      "use strict";
+      const maxTheta = 20; // 最大回転角度
+      const delta = (0.1 / 180) * Math.PI; // 回転角度をフレーム毎に0.1度追加
+      const boxHeight = 24;
+      const boxWidth = 20;
+      const boxRepeat = 25;
+
+      function setup() {
+        createCanvas(500, 500, WEBGL);
+        noStroke(); // 線を描かない
+      }
+
+      let theta = 0;
+      function draw() {
+        background(220);
+        orbitControl();
+        ambientLight(125, 125, 125); // 環境光を設定
+        directionalLight(80, 60, 60, -1, -1, -1); // 指向性ライトを設定
+        pointLight(255, 10, 10, 0, 0, 100); // 点光源を設定
+        background(0); // 背景を黒に設定
+        push(); // 座標変換を保存
+        translate(0, 0, -25); // 座標を移動
+        box(500, 500, 30); // 3D空間に箱を描画
+        pop(); // 座標変換を元に戻す
+
+        theta += delta;
+        if (theta > (maxTheta / 180) * PI) theta = 0;
+        push();
+        translate(0, 0, 0);
+        branch(boxRepeat);
+        pop();
+      }
+
+      function branch(boxRepeat) {
+        if (boxRepeat <= 0) return;
+        box(boxWidth, boxWidth, boxHeight);
+        translate(boxWidth, 0);
+        rotate(theta);
+        branch(--boxRepeat); // 再帰呼び出し
+      }
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/p5.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/addons/p5.sound.min.js"></script>
+    <title>HTML + CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <script>
+      let theta;
+      let maxLength;
+
+      function setup() {
+        createCanvas(500, 500);
+        background(220);
+        strokeWeight(3);
+        theta = (90 / 180) * PI;
+        maxLength = width / 2;
+        translate(width / 2, height / 2);
+        branch(10); // 初期値は10
+      }
+
+      function branch(len) {
+        if (len > maxLength) return;
+        line(0, 0, len, 0);
+        translate(len, 0);
+        rotate(theta);
+        branch(len * 1.2); // 再帰呼び出し
+      }
+    </script>
+  </body>
+</html>
