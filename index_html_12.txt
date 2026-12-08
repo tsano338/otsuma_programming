@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>HTML + CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>This is a simple HTML + CSS template!</h1>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/addons/p5.sound.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.10.0/p5.js"></script>
+    <script>
+      "use strict";
+
+      const balls = []; // 置き終わった球（第3回で学んだ「オブジェクトの配列」）
+      let checkCount = 0; // 距離を計算した回数を数える
+
+      const design = {
+        background: [200, 30, 30],
+        dot: { minSize: 14, maxSize: 54, color: [255, 255, 255] },
+        packing: { count: 150, gap: 3, maxTries: 800, depth: 300 },
+      };
+
+      function setup() {
+        createCanvas(800, 500, WEBGL);
+        noStroke();
+        placeAll();
+      }
+
+      function draw() {
+        orbitControl();
+        drawAll();
+      }
+
+      // 目標の個数まで置いていく
+      function placeAll() {
+        for (let i = 0; i < design.packing.count; i++) {
+          const spot = findSpot();
+          if (spot === null) break;
+          balls.push(spot);
+        }
+      }
+
+      function findSpot() {
+        for (let t = 0; t < design.packing.maxTries; t++) {
+          const r = random(design.dot.minSize, design.dot.maxSize) / 2;
+          const c = {
+            x: random(-width / 2 + r, width / 2 - r), // 原点が中央なので
+            y: random(-height / 2 + r, height / 2 - r),
+            z: random(-design.packing.depth / 2, design.packing.depth / 2),
+            r: r,
+          };
+          //c.r = r;
+          if (overlaps(c) === false) return c;
+        }
+        return null;
+      }
+
+      function overlaps(c) {
+        for (let i = 0; i < balls.length; i++) {
+          checkCount++;
+          const d = dist(c.x, c.y, c.z, balls[i].x, balls[i].y, balls[i].z);
+          if (d < c.r + balls[i].r + design.packing.gap) return true;
+        }
+        return false;
+      }
+
+      function drawAll() {
+        background(
+          design.background[0],
+          design.background[1],
+          design.background[2]
+        );
+        lights();
+        fill(design.dot.color[0], design.dot.color[1], design.dot.color[2]);
+        for (let i = 0; i < balls.length; i++) {
+          push();
+          translate(balls[i].x, balls[i].y, balls[i].z);
+          sphere(balls[i].r);
+          pop();
+        }
+      }
+    </script>
+  </body>
+</html>
